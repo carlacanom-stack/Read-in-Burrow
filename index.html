@@ -47,300 +47,157 @@
       z-index: 500;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--forest);
-      color: #fdfaf4;
-      display: grid;
-      place-items: center;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--forest); color: #fdfaf4;
+      display: grid; place-items: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 22px; font-weight: 700;
     }
-
     .brand h1 {
-      margin: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
-      line-height: 1;
-      color: var(--forest);
+      margin: 0; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px; line-height: 1; color: var(--forest);
     }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-soft); }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button, .btn {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.18s ease;
+      font-family: inherit; font-size: 13px; font-weight: 500;
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); cursor: pointer; transition: all 0.18s ease;
     }
-
     button:hover { background: var(--surface-alt); }
-    button.primary {
-      background: var(--forest);
-      color: #fdfaf4;
-      border-color: var(--forest);
-    }
+    button.primary { background: var(--forest); color: #fdfaf4; border-color: var(--forest); }
     button.primary:hover { background: #24402d; }
-    button.terracotta {
-      background: var(--terracotta);
-      color: #fdfaf4;
-      border-color: var(--terracotta);
-    }
-    button.active {
-      background: var(--ink);
-      color: #fdfaf4;
-      border-color: var(--ink);
-    }
+    button.terracotta { background: var(--terracotta); color: #fdfaf4; border-color: var(--terracotta); }
+    button.active { background: var(--ink); color: #fdfaf4; border-color: var(--ink); }
 
     .layout {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      min-height: 0;
+      flex: 1; display: grid;
+      grid-template-columns: 400px 1fr; min-height: 0;
     }
-
     @media (max-width: 860px) {
-      .layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: 48vh 1fr;
-      }
+      .layout { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; }
       .sidebar { order: 2; }
       #map { order: 1; }
     }
 
     .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
+      background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; min-height: 0;
     }
 
     .controls {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      gap: 8px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: grid; gap: 10px;
     }
 
     input, select, textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 13px;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      width: 100%; font-family: inherit; font-size: 13px;
+      padding: 8px 11px; border: 1px solid var(--border);
+      border-radius: 10px; background: #fffdf9; color: var(--ink);
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-row button { padding: 5px 10px; font-size: 12px; }
+    .tag-filter-btn {
+      padding: 4px 9px !important; font-size: 11px !important;
       background: #fffdf9;
-      color: var(--ink);
     }
-
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .list-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .list-tabs button {
-      padding: 5px 10px;
-      font-size: 12px;
+    .tag-filter-btn.active {
+      background: var(--forest); color: #fdfaf4; border-color: var(--forest);
     }
 
     .place-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 16px;
-      display: grid;
-      gap: 10px;
-      align-content: start;
+      flex: 1; overflow-y: auto; padding: 12px 16px;
+      display: grid; gap: 10px; align-content: start;
     }
 
     .place-card {
-      background: #fffdf9;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      cursor: pointer;
+      background: #fffdf9; border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .place-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(35, 43, 36, 0.08); }
 
-    .place-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(35, 43, 36, 0.08);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 8px;
-    }
-
+    .card-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
     }
-
-    .badge.bookshop {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .badge.library {
-      background: var(--forest-soft);
-      color: var(--forest);
-    }
+    .badge.bookshop { background: var(--terracotta-soft); color: var(--terracotta); }
+    .badge.library { background: var(--forest-soft); color: var(--forest); }
 
     .place-card h3 {
-      margin: 6px 0 2px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 21px;
-      line-height: 1.15;
+      margin: 6px 0 2px; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px; line-height: 1.15;
+    }
+    .meta { font-size: 12px; color: var(--ink-soft); }
+
+    .tags-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .tag-pill {
+      font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-alt); color: var(--ink-soft);
+      border: 1px solid var(--border);
     }
 
-    .meta {
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-
-    #map {
-      width: 100%;
-      height: 100%;
-      background: #e9e2d2;
-    }
+    #map { width: 100%; height: 100%; background: #e9e2d2; }
 
     .custom-pin {
-      width: 24px;
-      height: 24px;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      border: 2px solid #fdfaf4;
+      width: 24px; height: 24px; border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg); border: 2px solid #fdfaf4;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
     }
     .custom-pin.bookshop { background: var(--terracotta); }
     .custom-pin.library { background: var(--forest); }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(35, 43, 36, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
+      position: fixed; inset: 0; background: rgba(35, 43, 36, 0.45);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 1000;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 560px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 22px;
+      box-shadow: var(--shadow); position: relative;
     }
-
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      display: grid;
-      place-items: center;
+      position: absolute; top: 14px; right: 14px;
+      width: 32px; height: 32px; padding: 0; display: grid; place-items: center;
     }
-
     .modal h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
-      margin: 8px 0 4px;
-      line-height: 1.1;
+      font-size: 30px; margin: 8px 0 4px; line-height: 1.1;
     }
 
-    .detail-grid {
-      display: grid;
-      gap: 10px;
-      margin: 14px 0;
-      font-size: 13px;
-    }
+    .detail-grid { display: grid; gap: 10px; margin: 14px 0; font-size: 13px; }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .detail-row { background: var(--surface-alt); padding: 9px 12px; border-radius: 10px; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .leaves { letter-spacing: 2px; font-size: 14px; }
 
-    .detail-row {
-      background: var(--surface-alt);
-      padding: 9px 12px;
-      border-radius: 10px;
+    .tag-checkbox-grid {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--surface-alt); padding: 10px; border-radius: 10px;
     }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+    .tag-checkbox-grid label {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; cursor: pointer;
     }
-
-    .leaves {
-      letter-spacing: 2px;
-      font-size: 14px;
-    }
+    .tag-checkbox-grid input[type="checkbox"] { width: auto; margin: 0; }
 
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: #fdfaf4;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 2000;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fdfaf4; padding: 9px 16px;
+      border-radius: 999px; font-size: 13px; opacity: 0;
+      pointer-events: none; transition: opacity 0.2s ease; z-index: 2000;
     }
-
     .toast.show { opacity: 1; }
   </style>
 </head>
@@ -350,7 +207,7 @@
       <div class="brand-mark">R</div>
       <div>
         <h1>Read in Burrow</h1>
-        <p>Atlas of bookshops &amp; libraries · @readinburrow</p>
+        <p>Botanical atlas of bookshops &amp; libraries · @readinburrow</p>
       </div>
     </div>
     <div class="header-actions">
@@ -362,18 +219,27 @@
   <div class="layout">
     <aside class="sidebar">
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Search name, city, vibe…" />
-        <div class="filter-row">
-          <select id="typeFilter">
-            <option value="all">All spaces</option>
-            <option value="bookshop">Bookshops</option>
-            <option value="library">Libraries</option>
-          </select>
-          <select id="countryFilter">
-            <option value="all">All countries</option>
-          </select>
+        <input id="searchInput" type="search" placeholder="Search name, city, tag or vibe…" />
+
+        <!-- Quick type buttons -->
+        <div class="chip-row" id="typeTabs">
+          <button class="active" data-type="all">All spaces</button>
+          <button data-type="bookshop">Bookshops</button>
+          <button data-type="library">Libraries</button>
         </div>
-        <div class="list-tabs">
+
+        <select id="countryFilter">
+          <option value="all">All countries</option>
+        </select>
+
+        <!-- Tag filter chips -->
+        <div>
+          <div class="meta" style="margin-bottom: 5px;">Filter by tags:</div>
+          <div class="chip-row" id="tagFilterRow"></div>
+        </div>
+
+        <!-- Personal lists -->
+        <div class="chip-row list-tabs">
           <button class="active" data-list="all">All</button>
           <button data-list="next">Next Trip</button>
           <button data-list="must">Must-Visits</button>
@@ -403,8 +269,8 @@
         <input required name="name" placeholder="Place name (e.g. La Central del Raval)" />
         <div class="filter-row">
           <select name="type">
-            <option value="bookshop">Bookshop</option>
-            <option value="library">Library</option>
+            <option value="bookshop">Bookshop (Librería)</option>
+            <option value="library">Library (Biblioteca)</option>
           </select>
           <input required name="country" placeholder="Country (e.g. Spain)" />
         </div>
@@ -413,6 +279,10 @@
         <div class="filter-row">
           <input required name="lat" type="number" step="any" placeholder="Latitude (e.g. 41.3809)" />
           <input required name="lng" type="number" step="any" placeholder="Longitude (e.g. 2.1679)" />
+        </div>
+        <div>
+          <div class="meta" style="margin-bottom: 5px;">Tags / criteria:</div>
+          <div class="tag-checkbox-grid" id="submitTagsGrid"></div>
         </div>
         <input name="vibe" placeholder="Vibe (e.g. Courtyard, Indie, Historic)" />
         <input name="hours" placeholder="Opening hours" />
@@ -435,6 +305,18 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    const AVAILABLE_TAGS = [
+      'Second-hand',
+      'Coffee shop',
+      'Indie',
+      'Historic',
+      'Courtyard',
+      'Reading room',
+      'Quiet',
+      'Rare books',
+      'Kids'
+    ];
+
     const INITIAL_PLACES = [
       {
         id: 'la-central-del-raval',
@@ -446,6 +328,7 @@
         lat: 41.3832,
         lng: 2.1684,
         cozy: 4,
+        tags: ['Indie', 'Historic', 'Courtyard', 'Coffee shop'],
         vibe: 'Historic chapel, botanical courtyard, indie & humanities',
         hours: 'Mon–Sat 10:00–20:30 · Sun 11:00–19:00',
         access: 'Public entry · Step-free main floor',
@@ -461,6 +344,7 @@
         lat: 41.4162,
         lng: 2.1997,
         cozy: 5,
+        tags: ['Reading room', 'Quiet', 'Kids'],
         vibe: 'Timber architecture, sunlit reading nooks, hammocks',
         hours: 'Tue–Sat 09:30–20:30 · Sun 11:00–18:00',
         access: 'Public library · Fully accessible',
@@ -476,6 +360,7 @@
         lat: 48.8526,
         lng: 2.3471,
         cozy: 5,
+        tags: ['Indie', 'Historic', 'Second-hand', 'Coffee shop'],
         vibe: 'Literary landmark, creaky floors, poetry upstairs',
         hours: 'Mon–Sat 10:00–20:00 · Sun 12:00–19:00',
         access: 'Public entry · Narrow staircase to upper floor',
@@ -491,6 +376,7 @@
         lat: 41.1468,
         lng: -8.6149,
         cozy: 4,
+        tags: ['Historic', 'Rare books'],
         vibe: 'Art Nouveau staircase, stained glass, iconic',
         hours: 'Daily 09:00–19:30',
         access: 'Ticketed entry (redeemable toward books)',
@@ -506,6 +392,7 @@
         lat: 53.3439,
         lng: -6.2568,
         cozy: 5,
+        tags: ['Historic', 'Rare books', 'Reading room'],
         vibe: 'Vaulted oak hall, historic manuscripts',
         hours: 'Daily 09:30–17:00',
         access: 'Timed ticket required',
@@ -513,7 +400,7 @@
       }
     ];
 
-    const STORE_PLACES = 'burrow_places_v1';
+    const STORE_PLACES = 'burrow_places_v2';
     const STORE_LISTS = 'burrow_lists_v1';
     const STORE_QUEUE = 'burrow_queue_v1';
 
@@ -521,13 +408,15 @@
     let lists = JSON.parse(localStorage.getItem(STORE_LISTS) || '{"next":[],"must":[],"visited":[]}');
     let queue = JSON.parse(localStorage.getItem(STORE_QUEUE) || '[]');
     let activeList = 'all';
+    let activeType = 'all';
+    let activeTags = new Set();
     let markers = {};
 
     const map = L.map('map').setView([45.5, 4.0], 4);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '&copy; OpenStreetMap contributors',
-  maxZoom: 19
-}).addTo(map);
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(map);
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -537,13 +426,38 @@
     }
 
     function slugify(str) {
-      return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
 
     function renderLeaves(count) {
       const n = Math.max(1, Math.min(5, count || 4));
       return '🌿'.repeat(n) + '·'.repeat(5 - n);
+    }
+
+    function initTagControls() {
+      const filterRow = document.getElementById('tagFilterRow');
+      filterRow.innerHTML = AVAILABLE_TAGS.map(tag =>
+        `<button class="tag-filter-btn" data-tag="${tag}">${tag}</button>`
+      ).join('');
+      filterRow.querySelectorAll('[data-tag]').forEach(btn => {
+        btn.onclick = () => {
+          const tag = btn.dataset.tag;
+          if (activeTags.has(tag)) {
+            activeTags.delete(tag);
+            btn.classList.remove('active');
+          } else {
+            activeTags.add(tag);
+            btn.classList.add('active');
+          }
+          render();
+        };
+      });
+
+      const submitGrid = document.getElementById('submitTagsGrid');
+      submitGrid.innerHTML = AVAILABLE_TAGS.map(tag =>
+        `<label><input type="checkbox" name="tags" value="${tag}" /> ${tag}</label>`
+      ).join('');
     }
 
     function populateCountries() {
@@ -557,14 +471,19 @@
 
     function getFilteredPlaces() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const type = document.getElementById('typeFilter').value;
       const country = document.getElementById('countryFilter').value;
       return places.filter(p => {
-        if (type !== 'all' && p.type !== type) return false;
+        const pTags = p.tags || [];
+        if (activeType !== 'all' && p.type !== activeType) return false;
         if (country !== 'all' && p.country !== country) return false;
         if (activeList !== 'all' && !(lists[activeList] || []).includes(p.id)) return false;
+        if (activeTags.size > 0) {
+          for (const t of activeTags) {
+            if (!pTags.includes(t)) return false;
+          }
+        }
         if (q) {
-          const hay = `${p.name} ${p.city} ${p.country} ${p.vibe || ''}`.toLowerCase();
+          const hay = `${p.name} ${p.city} ${p.country} ${p.vibe || ''} ${pTags.join(' ')}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -598,6 +517,7 @@
         m.on('click', () => openDetail(p.id, true));
         markers[p.id] = m;
 
+        const tagsHtml = (p.tags || []).map(t => `<span class="tag-pill">${t}</span>`).join('');
         const card = document.createElement('div');
         card.className = 'place-card';
         card.innerHTML = `
@@ -607,6 +527,7 @@
           </div>
           <h3>${p.name}</h3>
           <div class="meta">${p.city}, ${p.country}</div>
+          ${tagsHtml ? `<div class="tags-list">${tagsHtml}</div>` : ''}
         `;
         card.addEventListener('click', () => openDetail(p.id, true));
         listEl.appendChild(card);
@@ -626,11 +547,13 @@
 
       const shareUrl = `${window.location.origin}${window.location.pathname}?place=${encodeURIComponent(p.id)}`;
       const isIn = k => (lists[k] || []).includes(p.id);
+      const pTags = p.tags || [];
 
       document.getElementById('detailContent').innerHTML = `
         <span class="badge ${p.type}">${p.type}</span>
         <h2>${p.name}</h2>
         <div class="meta">${p.city}, ${p.country} · <span class="leaves">${renderLeaves(p.cozy)}</span></div>
+        ${pTags.length ? `<div class="tags-list" style="margin-top:10px;">${pTags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>` : ''}
         <div class="detail-grid">
           <div class="detail-row"><strong>Vibe:</strong> ${p.vibe || 'Quiet reading space'}</div>
           <div class="detail-row"><strong>Address:</strong> ${p.address || '—'}</div>
@@ -682,6 +605,7 @@
       el.innerHTML = queue.map((item, idx) => `
         <div class="detail-row">
           <strong>${item.name}</strong> (${item.type}) — ${item.city}, ${item.country}
+          ${item.tags && item.tags.length ? `<div class="tags-list">${item.tags.map(t => `<span class="tag-pill">${t}</span>`).join('')}</div>` : ''}
           <div class="actions-row">
             <button class="primary" onclick="approveQueue(${idx})">Approve</button>
             <button onclick="rejectQueue(${idx})">Reject</button>
@@ -708,8 +632,15 @@
     };
 
     document.getElementById('searchInput').addEventListener('input', render);
-    document.getElementById('typeFilter').addEventListener('change', render);
     document.getElementById('countryFilter').addEventListener('change', render);
+    document.querySelectorAll('#typeTabs [data-type]').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#typeTabs [data-type]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeType = btn.dataset.type;
+        render();
+      };
+    });
     document.querySelectorAll('[data-list]').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('[data-list]').forEach(b => b.classList.remove('active'));
@@ -731,6 +662,7 @@
     document.getElementById('submitForm').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const selectedTags = fd.getAll('tags');
       const entry = {
         id: slugify(fd.get('name')),
         name: fd.get('name').trim(),
@@ -741,6 +673,7 @@
         lat: parseFloat(fd.get('lat')),
         lng: parseFloat(fd.get('lng')),
         cozy: 4,
+        tags: selectedTags,
         vibe: fd.get('vibe').trim(),
         hours: fd.get('hours').trim(),
         access: fd.get('notes').trim() || 'Public'
@@ -753,6 +686,7 @@
       showToast('Sent to moderation queue');
     };
 
+    initTagControls();
     render();
 
     const params = new URLSearchParams(window.location.search);
