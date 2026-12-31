@@ -32,18 +32,19 @@
       color: var(--ink);
       display: flex;
       flex-direction: column;
-      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       z-index: 500;
     }
 
@@ -75,24 +76,42 @@
     button.terracotta { background: var(--terracotta); color: #fdfaf4; border-color: var(--terracotta); }
     button.active { background: var(--ink); color: #fdfaf4; border-color: var(--ink); }
 
-    .layout {
-      flex: 1; display: grid;
-      grid-template-columns: 400px 1fr; min-height: 0;
+    .mobile-view-bar {
+      display: none;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      justify-content: center;
     }
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; }
-      .sidebar { order: 2; }
-      #map { order: 1; }
+    .mobile-view-bar button {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      min-height: 0;
     }
 
     .sidebar {
-      background: var(--surface); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; min-height: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .controls {
-      padding: 14px 16px; border-bottom: 1px solid var(--border);
-      display: grid; gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     input, select, textarea {
@@ -112,8 +131,14 @@
     }
 
     .place-list {
-      flex: 1; overflow-y: auto; padding: 12px 16px;
-      display: grid; gap: 10px; align-content: start;
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 24px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      min-height: 0;
     }
 
     .place-card {
@@ -144,7 +169,38 @@
       border: 1px solid var(--border);
     }
 
-    #map { width: 100%; height: 100%; background: #e9e2d2; }
+    #map { width: 100%; height: 100%; min-height: 200px; background: #e9e2d2; }
+
+    @media (max-width: 860px) {
+      header { padding: 10px 14px; }
+      .brand h1 { font-size: 22px; }
+      .brand p { display: none; }
+      .header-actions button { padding: 6px 11px; font-size: 12px; }
+
+      .mobile-view-bar { display: flex; }
+
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: clamp(200px, 30dvh, 270px) 1fr;
+      }
+      #map { order: 1; }
+      .sidebar { order: 2; border-right: none; border-top: 1px solid var(--border); }
+
+      .controls { padding: 10px 12px; gap: 6px; }
+      #tagFilterRow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #tagFilterRow button { flex-shrink: 0; }
+
+      .layout.view-list { grid-template-rows: 0 1fr; }
+      .layout.view-list #map { height: 0; min-height: 0; overflow: hidden; }
+
+      .layout.view-map { grid-template-rows: 1fr 0; }
+      .layout.view-map .sidebar { display: none; }
+    }
 
     .custom-pin {
       width: 24px; height: 24px; border-radius: 50% 50% 50% 0;
@@ -164,7 +220,7 @@
     .modal {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; max-width: 560px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 22px;
+      max-height: 90dvh; overflow-y: auto; padding: 22px;
       box-shadow: var(--shadow); position: relative;
     }
     .modal-close {
@@ -216,12 +272,17 @@
     </div>
   </header>
 
-  <div class="layout">
+  <div class="mobile-view-bar" aria-label="Mobile view switcher">
+    <button data-view="split">Map + List</button>
+    <button class="active" data-view="list">List (<span id="mobileCount">0</span>)</button>
+    <button data-view="map">Map only</button>
+  </div>
+
+  <div class="layout" id="layout">
     <aside class="sidebar">
       <div class="controls">
         <input id="searchInput" type="search" placeholder="Search name, city, tag or vibe…" />
 
-        <!-- Quick type buttons -->
         <div class="chip-row" id="typeTabs">
           <button class="active" data-type="all">All spaces</button>
           <button data-type="bookshop">Bookshops</button>
@@ -232,13 +293,11 @@
           <option value="all">All countries</option>
         </select>
 
-        <!-- Tag filter chips -->
         <div>
           <div class="meta" style="margin-bottom: 5px;">Filter by tags:</div>
           <div class="chip-row" id="tagFilterRow"></div>
         </div>
 
-        <!-- Personal lists -->
         <div class="chip-row list-tabs">
           <button class="active" data-list="all">All</button>
           <button data-list="next">Next Trip</button>
@@ -306,15 +365,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const AVAILABLE_TAGS = [
-      'Second-hand',
-      'Coffee shop',
-      'Indie',
-      'Historic',
-      'Courtyard',
-      'Reading room',
-      'Quiet',
-      'Rare books',
-      'Kids'
+      'Second-hand', 'Coffee shop', 'Indie', 'Historic',
+      'Courtyard', 'Reading room', 'Quiet', 'Rare books', 'Kids'
     ];
 
     const INITIAL_PLACES = [
@@ -325,9 +377,7 @@
         city: 'Barcelona',
         country: 'Spain',
         address: 'Carrer d’Elisabets, 6, 08001 Barcelona',
-        lat: 41.3832,
-        lng: 2.1684,
-        cozy: 4,
+        lat: 41.3832, lng: 2.1684, cozy: 4,
         tags: ['Indie', 'Historic', 'Courtyard', 'Coffee shop'],
         vibe: 'Historic chapel, botanical courtyard, indie & humanities',
         hours: 'Mon–Sat 10:00–20:30 · Sun 11:00–19:00',
@@ -341,9 +391,7 @@
         city: 'Barcelona',
         country: 'Spain',
         address: 'Carrer del Treball, 219, 08020 Barcelona',
-        lat: 41.4162,
-        lng: 2.1997,
-        cozy: 5,
+        lat: 41.4162, lng: 2.1997, cozy: 5,
         tags: ['Reading room', 'Quiet', 'Kids'],
         vibe: 'Timber architecture, sunlit reading nooks, hammocks',
         hours: 'Tue–Sat 09:30–20:30 · Sun 11:00–18:00',
@@ -357,9 +405,7 @@
         city: 'Paris',
         country: 'France',
         address: '37 Rue de la Bûcherie, 75005 Paris',
-        lat: 48.8526,
-        lng: 2.3471,
-        cozy: 5,
+        lat: 48.8526, lng: 2.3471, cozy: 5,
         tags: ['Indie', 'Historic', 'Second-hand', 'Coffee shop'],
         vibe: 'Literary landmark, creaky floors, poetry upstairs',
         hours: 'Mon–Sat 10:00–20:00 · Sun 12:00–19:00',
@@ -373,9 +419,7 @@
         city: 'Porto',
         country: 'Portugal',
         address: 'Rua das Carmelitas 144, 4050-161 Porto',
-        lat: 41.1468,
-        lng: -8.6149,
-        cozy: 4,
+        lat: 41.1468, lng: -8.6149, cozy: 4,
         tags: ['Historic', 'Rare books'],
         vibe: 'Art Nouveau staircase, stained glass, iconic',
         hours: 'Daily 09:00–19:30',
@@ -389,9 +433,7 @@
         city: 'Dublin',
         country: 'Ireland',
         address: 'College Green, Dublin 2, Ireland',
-        lat: 53.3439,
-        lng: -6.2568,
-        cozy: 5,
+        lat: 53.3439, lng: -6.2568, cozy: 5,
         tags: ['Historic', 'Rare books', 'Reading room'],
         vibe: 'Vaulted oak hall, historic manuscripts',
         hours: 'Daily 09:30–17:00',
@@ -418,6 +460,22 @@
       maxZoom: 19
     }).addTo(map);
 
+    function setMobileView(view) {
+      const layout = document.getElementById('layout');
+      layout.classList.remove('view-list', 'view-map');
+      if (view === 'list') layout.classList.add('view-list');
+      if (view === 'map') layout.classList.add('view-map');
+      document.querySelectorAll('.mobile-view-bar button').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === view);
+      });
+      setTimeout(() => map.invalidateSize(), 120);
+    }
+
+    document.querySelectorAll('.mobile-view-bar button').forEach(btn => {
+      btn.onclick = () => setMobileView(btn.dataset.view);
+    });
+    window.addEventListener('resize', () => map.invalidateSize());
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -443,13 +501,8 @@
       filterRow.querySelectorAll('[data-tag]').forEach(btn => {
         btn.onclick = () => {
           const tag = btn.dataset.tag;
-          if (activeTags.has(tag)) {
-            activeTags.delete(tag);
-            btn.classList.remove('active');
-          } else {
-            activeTags.add(tag);
-            btn.classList.add('active');
-          }
+          if (activeTags.has(tag)) { activeTags.delete(tag); btn.classList.remove('active'); }
+          else { activeTags.add(tag); btn.classList.add('active'); }
           render();
         };
       });
@@ -478,9 +531,7 @@
         if (country !== 'all' && p.country !== country) return false;
         if (activeList !== 'all' && !(lists[activeList] || []).includes(p.id)) return false;
         if (activeTags.size > 0) {
-          for (const t of activeTags) {
-            if (!pTags.includes(t)) return false;
-          }
+          for (const t of activeTags) if (!pTags.includes(t)) return false;
         }
         if (q) {
           const hay = `${p.name} ${p.city} ${p.country} ${p.vibe || ''} ${pTags.join(' ')}`.toLowerCase();
@@ -494,6 +545,7 @@
       populateCountries();
       document.getElementById('queueCount').textContent = queue.length;
       const filtered = getFilteredPlaces();
+      document.getElementById('mobileCount').textContent = filtered.length;
 
       Object.values(markers).forEach(m => map.removeLayer(m));
       markers = {};
@@ -582,11 +634,8 @@
         btn.onclick = () => {
           const key = btn.dataset.save;
           lists[key] = lists[key] || [];
-          if (lists[key].includes(p.id)) {
-            lists[key] = lists[key].filter(x => x !== p.id);
-          } else {
-            lists[key].push(p.id);
-          }
+          if (lists[key].includes(p.id)) lists[key] = lists[key].filter(x => x !== p.id);
+          else lists[key].push(p.id);
           localStorage.setItem(STORE_LISTS, JSON.stringify(lists));
           openDetail(p.id, false);
           render();
@@ -598,10 +647,7 @@
 
     function renderQueue() {
       const el = document.getElementById('queueContent');
-      if (!queue.length) {
-        el.innerHTML = '<p class="meta">No pending suggestions.</p>';
-        return;
-      }
+      if (!queue.length) { el.innerHTML = '<p class="meta">No pending suggestions.</p>'; return; }
       el.innerHTML = queue.map((item, idx) => `
         <div class="detail-row">
           <strong>${item.name}</strong> (${item.type}) — ${item.city}, ${item.country}
@@ -619,16 +665,12 @@
       places.push(item);
       localStorage.setItem(STORE_PLACES, JSON.stringify(places));
       localStorage.setItem(STORE_QUEUE, JSON.stringify(queue));
-      renderQueue();
-      render();
-      showToast('Approved & added to atlas');
+      renderQueue(); render(); showToast('Approved & added to atlas');
     };
-
     window.rejectQueue = (idx) => {
       queue.splice(idx, 1);
       localStorage.setItem(STORE_QUEUE, JSON.stringify(queue));
-      renderQueue();
-      render();
+      renderQueue(); render();
     };
 
     document.getElementById('searchInput').addEventListener('input', render);
@@ -653,16 +695,12 @@
     document.getElementById('closeDetail').onclick = () => document.getElementById('detailModal').classList.remove('open');
     document.getElementById('btnOpenSubmit').onclick = () => document.getElementById('submitModal').classList.add('open');
     document.getElementById('closeSubmit').onclick = () => document.getElementById('submitModal').classList.remove('open');
-    document.getElementById('btnOpenQueue').onclick = () => {
-      renderQueue();
-      document.getElementById('queueModal').classList.add('open');
-    };
+    document.getElementById('btnOpenQueue').onclick = () => { renderQueue(); document.getElementById('queueModal').classList.add('open'); };
     document.getElementById('closeQueue').onclick = () => document.getElementById('queueModal').classList.remove('open');
 
     document.getElementById('submitForm').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const selectedTags = fd.getAll('tags');
       const entry = {
         id: slugify(fd.get('name')),
         name: fd.get('name').trim(),
@@ -673,7 +711,7 @@
         lat: parseFloat(fd.get('lat')),
         lng: parseFloat(fd.get('lng')),
         cozy: 4,
-        tags: selectedTags,
+        tags: fd.getAll('tags'),
         vibe: fd.get('vibe').trim(),
         hours: fd.get('hours').trim(),
         access: fd.get('notes').trim() || 'Public'
@@ -688,6 +726,7 @@
 
     initTagControls();
     render();
+    if (window.innerWidth <= 860) setMobileView('list');
 
     const params = new URLSearchParams(window.location.search);
     const deepPlace = params.get('place');
